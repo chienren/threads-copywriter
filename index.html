@@ -1,50 +1,301 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="謙仁團隊 THREADS 文案達人的 Windows 工作台入口。">
-  <meta name="color-scheme" content="light dark">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>THREADS 文案達人｜謙仁團隊</title>
-  <style>
-    :root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#1c1c1a;background:#f5f4f0;color-scheme:light dark;--ink:#1c1c1a;--sub:#5d5a54;--paper:#fff;--line:#e5e1d8;--soft:#f8f6f1;--orange:#ff8a00}
-    *{box-sizing:border-box}body{min-width:300px;min-height:100vh;margin:0}main{max-width:1040px;margin:auto;padding:40px clamp(18px,5vw,70px)}
-    header{display:flex;align-items:center;gap:12px;margin-bottom:clamp(28px,6vw,76px);font-weight:750;color:var(--ink)}
-    .logo{display:grid;place-items:center;color:#fff;background:#161613;border-radius:12px;width:39px;height:39px;font-size:24px}
-    .brand small{display:block;color:var(--sub);font-size:10px;letter-spacing:.11em;margin-top:4px}
-    .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,7vw,67px);border-radius:26px;color:#fbf7f0;background:radial-gradient(ellipse at right center,#473019,#191915 67%);border:1px solid #42392e}
-    .hero::after{position:absolute;content:"";z-index:-1;right:-80px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;opacity:.61;background:repeating-radial-gradient(circle,transparent 0 35px,#ff8a003b 36px 37px),conic-gradient(from 5deg,#ff8a0000 0 28deg,#ff8a005e 70deg,#ff8a0000 71deg)}
-    .mode{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #705334;border-radius:999px;font-size:12px;color:#ffc484;background:#35281d}
-    .mode::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
-    h1{font-size:clamp(32px,6vw,64px);letter-spacing:-.045em;line-height:1.13;margin:19px 0 11px}h1 span{color:var(--orange)}
-    p{line-height:1.7;margin:0}.hero p{color:#ddd2c4;max-width:43ch}.cta{display:inline-flex;min-height:45px;align-items:center;background:var(--orange);color:#211406;font-weight:800;border-radius:10px;padding:10px 17px;margin-top:24px;text-decoration:none}.cta:hover{background:#ffab4b}
-    .guides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.card,details{min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:17px 19px;color:var(--ink)}
-    h2{font-size:16px;margin:0 0 5px}.card p,details p,footer{font-size:13px;color:var(--sub)}details{margin-top:12px}summary{cursor:pointer;font-weight:750}details p{margin-top:8px}
-    code{overflow-wrap:anywhere;color:var(--ink);background:var(--soft);border-radius:5px;padding:2px 4px}
-    a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-    footer{margin:25px 0;color:var(--sub);font-size:10px;letter-spacing:.11em}
-    @media (prefers-color-scheme:dark){:root{background:#171714;--ink:#f5f0e9;--sub:#bab3a8;--paper:#22211d;--line:#3c372e;--soft:#2b2923}}
-    @media(max-width:540px){main{padding-top:24px}.guides{grid-template-columns:1fr}.hero::after{right:-190px;opacity:.48}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yhuHC1yrBK9GsQjsvfWwvWQHmIPcAVXVdILJeigOh6s='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="謙仁團隊手機房產文案工作台，貼上物件資料，生成可編輯的 Threads 文案。">
+<title>THREADS 文案達人｜謙仁團隊</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;--bg:#f6f5f1;--paper:#fff;--ink:#20211d;--muted:#5c5a53;--border:#e2dfd7;--soft:#f7f5f0;--accent:#ff8a00;--on-accent:#231405;color:var(--ink);background:var(--bg)}
+@media(prefers-color-scheme:dark){:root{--bg:#151612;--paper:#22231e;--ink:#f6f3ec;--muted:#c0bbb0;--border:#3b3c31;--soft:#292a24;--on-accent:#241504}}
+*{box-sizing:border-box}body{margin:0;min-width:300px;font-size:16px;line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{max-width:1140px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:21px clamp(15px,4vw,35px);margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#1a1b15;color:#fff;font-size:23px;line-height:1}.team{color:var(--muted);font-size:12px;font-weight:650;text-align:right}
+main{max-width:1140px;margin:auto;padding:0 clamp(15px,4vw,35px) 38px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:radial-gradient(ellipse at right,#463119,#1b1c16 69%);color:#fdf8ef;padding:clamp(25px,6vw,61px)}
+.hero::before{content:"";z-index:-1;position:absolute;right:-65px;top:50%;width:345px;height:345px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 28px,#ff8a003c 29px 30px),conic-gradient(from 3deg,#ff8a0000 0 20deg,#ff8a0058 63deg,#ff8a0000 64deg);opacity:.67}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,6vw,58px);line-height:1.16;letter-spacing:-.045em}.dot{color:var(--accent)}
+.hero p{margin-top:9px;max-width:47ch;color:#e6d9c7}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:15px;align-items:start}
+.panel{border:1px solid var(--border);border-radius:18px;background:var(--paper);padding:clamp(15px,3vw,24px);min-width:0}
+h2{font-size:20px;letter-spacing:-.015em}h3{font-size:16px}.muted,.note{color:var(--muted);font-size:14px}.note{margin-top:9px}
+label{font-weight:700;font-size:14px;display:grid;gap:5px}input:not([type=radio]),textarea,select{width:100%;min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--ink);padding:9px 11px}
+textarea{resize:vertical;line-height:1.65}.source{margin-top:12px}.row,.controls,.actions,.fact-grid{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.fact-grid,.controls{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:9px}
+.fact-grid .wide{grid-column:1/-1}details{margin:10px 0 13px;border:1px solid var(--border);border-radius:10px;padding:9px 11px}details[open] summary{margin-bottom:8px}summary{cursor:pointer;font-size:14px;font-weight:750}
+.controls{margin-bottom:12px}.primary,.secondary{min-height:43px;border-radius:9px;padding:8px 12px;font-weight:750;font-size:14px}.primary{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent)}.secondary{background:var(--paper);border:1px solid var(--border);color:var(--ink)}.primary:hover{background:#ffaa3b}.secondary:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.error{color:#b32121}.status{min-height:1.5em;margin-top:8px;font-size:14px}.empty,.draft{padding:14px;border:1px solid var(--border);border-radius:12px;margin-top:12px}.empty{background:var(--soft);color:var(--muted);font-size:14px}
+.draft textarea{margin-top:9px}.draft .row{justify-content:space-between}.draft .actions{margin-top:7px}.chars{font-size:12px;color:var(--muted)}.badge{background:var(--soft);border:1px solid var(--border);padding:1px 7px;border-radius:5px;font-size:11px;white-space:nowrap}
+footer{color:var(--muted);font-size:13px;padding-top:18px}
+[hidden]{display:none!important}
+@media(max-width:750px){.workspace{grid-template-columns:1fr}.hero::before{right:-158px;opacity:.48}.primary{flex:1}}
+@media(max-width:360px){.fact-grid,.controls{grid-template-columns:1fr}.team{display:none}}
+@media(prefers-color-scheme:dark){.error{color:#ffa69b}}
+</style>
 </head>
 <body>
+<header><div class="brand"><span class="brand-icon" aria-hidden="true">◎</span>THREADS 文案達人</div><span class="team">謙仁團隊 CHIENREN TEAM</span></header>
 <main>
-  <header><span class="logo" aria-hidden="true">◎</span><div class="brand">謙仁團隊<small>CHIENREN TEAM</small></div></header>
-  <section class="hero" aria-labelledby="title">
-    <span class="mode">Windows 電腦版入口</span>
-    <h1 id="title">THREADS 文案達人<span>.</span></h1>
-    <p>請在安裝工作台的 Windows 電腦開啟，使用原有的管理員密碼登入。</p>
-    <a class="cta" href="http://127.0.0.1:4179/" target="_blank" rel="noopener noreferrer">開啟本機工作台 ↗</a>
-  </section>
-  <div class="guides">
-    <section class="card"><h2>原有登入</h2><p>請在工作台的本機登入頁輸入密碼。</p></section>
-    <section class="card"><h2>資料儲存</h2><p>物件、草稿與日報由原本的 Windows 工作台寫入 SQLite，並由背景 Worker 排程備份。</p></section>
-  </div>
-  <details><summary>工作台連不上時</summary><p>在安裝工作台的電腦，從專案目錄執行 <code>.\scripts\Start-Threads.ps1</code> 後重開工作台。首次取得管理員密碼可執行 <code>.\scripts\Show-Password.ps1</code>。</p></details>
-  <footer>AI REAL ESTATE VIRAL COPYWRITER</footer>
+<section class="hero">
+<h1>房產文案工作台<span class="dot">.</span></h1>
+<p>貼上物件廣告，直接生成可編輯、可複製的 Threads 文案。</p>
+</section>
+<div class="workspace">
+<section class="panel" aria-labelledby="form-title">
+<h2 id="form-title">物件廣告</h2>
+<form id="copy-form" autocomplete="off">
+<label class="source">貼上原始廣告<textarea id="source" rows="7" maxlength="6000" placeholder="例如：南屯區｜總價 1,680 萬｜3房2廳2衛｜建坪 38.6 坪｜坡道平面車位"></textarea></label>
+<div class="actions"><button type="button" class="secondary" id="parse">解析物件資料</button></div>
+<details id="facts">
+<summary>核對物件及廣告署名</summary>
+<div class="fact-grid">
+<label>物件名稱<input id="name" maxlength="45"></label>
+<label>行政區<input id="district" maxlength="20"></label>
+<label>目前售價（萬）<input id="price" inputmode="decimal" maxlength="12"></label>
+<label>格局<input id="layout" maxlength="24"></label>
+<label>建物坪數<input id="building" inputmode="decimal" maxlength="12"></label>
+<label>車位<input id="parking" maxlength="24"></label>
+<label class="wide">已確認特色<input id="feature" maxlength="50"></label>
+<label class="wide">經紀業名稱與署名<input id="signature" maxlength="90" placeholder="請填自己的經紀業名稱及必要廣告資訊"></label>
+</div>
+</details>
+<div class="controls">
+<label>文案模式<select id="style"><option value="all">生成五種風格</option><option value="smart">智慧推薦一篇</option><option>爆款共鳴型</option><option>話題討論型</option><option>幽默反差型</option><option>房產專業型</option><option>精準導客型</option><option>屋主開發型</option></select></label>
+<label>目標篇幅<select id="length"><option value="70">約 70 字</option><option value="150" selected>約 150 字</option><option value="300">約 300 字</option><option value="custom">自訂篇幅</option></select></label>
+<label id="custom-control" hidden>自訂字數（40–500）<input id="custom" type="number" min="40" max="500" value="120"></label>
+<label>文案切入點<select id="angle"><option value="auto">依物件智慧選擇</option><option value="space">格局與收納</option><option value="parking">停車與通勤</option><option value="budget">購屋預算</option><option value="neighborhood">生活圈體驗</option></select></label>
+</div>
+<div class="actions"><button class="primary" id="generate" type="submit">生成文案</button><button class="secondary" id="clear-form" type="button">清空本次內容</button></div>
+<p class="status" id="form-status" role="status"></p>
+</form>
+</section>
+<section class="panel" id="results" aria-labelledby="results-title">
+<h2 id="results-title" tabindex="-1">文案結果</h2>
+<p class="muted">使用瀏覽器範本生成。本次物件與文案只留在這個頁面。</p>
+<div id="empty" class="empty">生成後可直接編輯，再複製到 Threads。</div>
+<div id="drafts"></div>
+<p id="review" class="note" hidden>正式發布前請核對房屋資訊、銷售委託及經紀業名稱。</p>
+</section>
+</div>
+<footer>謙仁團隊｜房產社群文案</footer>
 </main>
+<script type="module">const byId = id => document.getElementById(id);
+const charCount = value => Array.from(value).length;
+const defaultStyles = ['爆款共鳴型', '話題討論型', '幽默反差型', '房產專業型', '精準導客型'];
+const fields = { name: 45, district: 20, price: 12, layout: 24, building: 12, parking: 24, feature: 50 };
+const fieldIds = Object.keys(fields);
+const digits = /^[0-9]+(?:\.[0-9]+)?$/;
+const normalize = value => value.normalize('NFKC').trim();
+function first(pattern, text) {
+  return pattern.exec(text)?.[1]?.trim() || '';
+}
+function uniqueMatches(pattern, text) {
+  return [...new Set(Array.from(text.matchAll(pattern), match => match[1].replaceAll(',', '').trim()))];
+}
+function explicitNumber(text, options, unit) {
+  for (const labels of options) {
+    const re = new RegExp('(?:^|[\\s|｜【】,，。;(])(?:' + labels + ')\\s*[:=]?\\s*([0-9][0-9,.]*)\\s*' + unit, 'gu');
+    const matches = uniqueMatches(re, text);
+    if (matches.length === 1 && digits.test(matches[0])) return matches[0];
+    if (matches.length > 1) return '';
+  }
+  return '';
+}
+function inspect(ad) {
+  const text = normalize(ad);
+  const labeled = pattern => first(pattern, text);
+  const district = labeled(/(?:^|[|\n ])(?:行政區|區域)\s*:\s*([^\n|]+)/u) || labeled(/((?:南屯|西屯|北屯|太平|大里|烏日|潭子|豐原|大雅|沙鹿|清水|龍井|霧峰|東區|西區|北區|南區|中區)(?:區)?)/u);
+  const layout = labeled(/([0-9一二兩三四五六七八九十]+\s*房\s*[0-9一二兩三四五六七八九十]+\s*廳\s*[0-9一二兩三四五六七八九十]+\s*衛)/u) ||
+    labeled(/(?:^|[|\n ])格局\s*:\s*([^\n|]+)/u);
+  return {
+    name: labeled(/(?:^|[|\n ])(?:物件名稱|案名|社區名稱|社區)\s*:\s*([^\n|]+)/u),
+    district, price: explicitNumber(text, ['目前售價|現售價|現開價', '售價|總價|開價'], '萬'), layout,
+    building: explicitNumber(text, ['建物坪數|建坪|權狀坪數'], '坪'),
+    parking: labeled(/(?:^|[|\n ])車位\s*:\s*([^\n|]+)/u) ||
+      labeled(/(無車位|坡道平面車位|坡道機械車位|平面車位|機械車位)/u),
+    feature: labeled(/(?:^|[|\n ])(?:優勢|特色|亮點)\s*:\s*([^\n|]+)/u),
+  };
+}
+const anglePresets = {
+  space: ['格局與收納', '想像回家進門的那一刻，包包和外套會放哪裡？', '看格局時，可以順著從玄關到客廳的路線走一次，再想想家裡的物品通常會在哪個地方堆起來。', '你會把坪數留給客廳、房間，還是收納？'],
+  parking: ['停車與通勤', '車位順不順手，挑個下班時間去看最有感。', '看屋時可以一併試走車道、確認停車尺寸，記一下從車位走到住家的路線。', '你比較在意停車方便，還是回家的通勤時間？'],
+  budget: ['購屋預算', '看房前，先把每個月想過的生活算進預算。', '先列出自備款、每月固定支出和交屋後想預留的整理費，再逐一核對物件條件。', '你通常先看總價，還是先算每月能負擔多少？'],
+  neighborhood: ['生活圈體驗', '看一個生活圈，試試在平日傍晚走一趟。', '沿著可能的回家路線找採買、用餐和休息的地方，再實際比較平日與假日的動線。', '挑生活圈時，你會優先考慮採買、通勤，還是離家人近？'],
+};
+function strongestAngle(property) {
+  if (property.parking && !property.parking.includes('無車位')) return 'parking';
+  if (property.layout) return 'space';
+  if (property.price) return 'budget';
+  return 'neighborhood';
+}
+function numeric(value, name) {
+  if (!value) return '';
+  const num = normalize(value).replaceAll(',', '');
+  if (!digits.test(num) || !Number.isFinite(Number(num)) || Number(num) <= 0) throw new Error(name + '請填大於零的數值。');
+  return new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 5 }).format(Number(num));
+}
+function propertyFacts(property) {
+  return [
+    [property.district, property.name].filter(Boolean).join('・'), property.layout,
+    property.price && '開價 ' + property.price + ' 萬', property.building && '建物 ' + property.building + ' 坪',
+    property.parking, property.feature,
+  ].filter(Boolean).join('｜');
+}
+function outline(style, property, angle, turn) {
+  const [label, hook, advice, question] = angle;
+  if (style === '屋主開發型') return {
+    hook: turn % 2 ? '開始規劃售屋之前，可以先整理希望成交的時間。' : '準備賣房時，開價和搬家的時程可以放在同一張紙上想。',
+    intro: '先把持有成本、帶看時間與希望交屋的日期分開記，再用同區相近個案討論市場定位。',
+    extra: '如果正在換屋，也可以預先盤點臨時住處、搬家及資金到位的先後。討論時把各種安排的優缺點列清楚，遇到變動也比較容易找到替代做法。',
+    cta: '你最想先了解開價、帶看安排，還是換屋時程？',
+  };
+  const alternatives = {
+    '爆款共鳴型': [hook, '下班的路走熟之後，才知道什麼條件天天都會用到。'],
+    '話題討論型': [question, '看房清單只留兩項的話，你會留下哪兩項？'],
+    '幽默反差型': ['在格局圖裡買家具很快。真的搬進門，才會想起轉角的寬度。', '看屋前的必備工具，可能是一卷量尺。'],
+    '房產專業型': ['評估「' + label + '」，我會先列下能在現場驗證的條件。', '開始比較房屋條件前，先把每次看屋要確認的項目寫下來。'],
+    '精準導客型': ['如果你最近在看' + (property.district || '房子') + '，可以先把每天會遇到的條件排個順序。', '想安排看屋時，先列出你希望現場確認的事情。'],
+  };
+  const openers = alternatives[style];
+  const endings = {
+    '爆款共鳴型': question,
+    '話題討論型': '如果和家人意見不同，你們會先試著怎麼取捨？',
+    '幽默反差型': '你的看屋清單上，有哪一項是入住後才學到的？',
+    '房產專業型': '你想優先核對哪一項條件？',
+    '精準導客型': '如果符合你正在找的條件，歡迎私訊核對格局和看屋時間。',
+  };
+  return {
+    hook: openers[turn % openers.length], intro: advice,
+    extra: style === '幽默反差型' ? '也可以把現在用的家具尺寸記在手機裡，看看它們在新空間的走道、轉角和開門時會不會卡住。' :
+      '實際安排賞屋時，可以把同一組問題帶去比較幾間，再把需要回頭核對的條件單獨記下。住進去每天都會接觸的地方，值得多停留幾分鐘。',
+    cta: endings[style],
+  };
+}
+function compose(style, property, angle, target, signature, turn) {
+  const view = outline(style, property, angle, turn);
+  const facts = style === '屋主開發型' ? '' : propertyFacts(property);
+  const intro = [view.hook];
+  const end = [facts, view.cta, signature].filter(Boolean);
+  const combined = () => [...intro, ...end].join('\n\n');
+  for (const part of [view.intro, view.extra,
+    '如果有同住家人，可以把兩個人的需求分開寫，優先討論每天都會用到的空間和動線。看完房再交換筆記，有時各自留意到的細節很不一樣。']) {
+    if (charCount([...intro, part, ...end].join('\n\n')) <= Math.min(target + 30, 500)) intro.push(part);
+  }
+  const result = combined();
+  if (charCount(result) > 500) throw new Error('物件資訊與署名太長，請縮短後再生成。');
+  return result;
+}
+const form = byId('copy-form');
+const input = byId('source');
+const status = byId('form-status');
+const output = byId('drafts');
+let lastParsed = '';
+let turn = 0;
+const clear = () => { status.textContent = ''; status.classList.remove('error'); };
+function say(text, error = false) {
+  status.textContent = text;
+  status.classList.toggle('error', error);
+}
+function fillFacts(show) {
+  const value = input.value;
+  if (!value.trim()) {
+    if (show) say('請先貼上物件廣告，或直接核對欄位。', true);
+    return;
+  }
+  const data = inspect(value);
+  for (const [key, limit] of Object.entries(fields)) byId(key).value = data[key].slice(0, limit);
+  lastParsed = value;
+  if (show) {
+    byId('facts').open = true;
+    say(Object.values(data).some(Boolean) ? '已帶入辨識到的資料，請核對。' : '請核對欄位，並手動填入你確認的物件資料。');
+  }
+}
+function renderDraft(style, text) {
+  const article = document.createElement('article');
+  article.className = 'draft';
+  const row = document.createElement('div');
+  row.className = 'row';
+  const title = document.createElement('h3');
+  title.textContent = style;
+  const amount = document.createElement('span');
+  amount.className = 'chars';
+  row.append(title, amount);
+  const area = document.createElement('textarea');
+  area.rows = 7;
+  area.maxLength = 1600;
+  area.setAttribute('aria-label', style + '文案');
+  area.value = text;
+  const action = document.createElement('div');
+  action.className = 'actions';
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'secondary';
+  copy.textContent = '一鍵複製';
+  const feedback = document.createElement('span');
+  feedback.className = 'muted';
+  feedback.role = 'status';
+  const update = () => {
+    const size = charCount(area.value);
+    amount.textContent = size + '／500 字';
+    amount.classList.toggle('error', size > 500);
+    copy.disabled = !size || size > 500;
+    feedback.textContent = size > 500 ? '請縮短至 500 字以內。' : '';
+  };
+  area.addEventListener('input', update);
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(area.value); feedback.textContent = '已複製'; }
+    catch { area.select(); feedback.textContent = '文字已選取，請使用瀏覽器的複製功能。'; }
+  });
+  update();
+  action.append(copy, feedback);
+  article.append(row, area, action);
+  return article;
+}
+byId('parse').addEventListener('click', () => fillFacts(true));
+input.addEventListener('change', () => { if (input.value.trim() && input.value !== lastParsed) fillFacts(false); });
+byId('length').addEventListener('change', event => { byId('custom-control').hidden = event.target.value !== 'custom'; });
+byId('clear-form').addEventListener('click', () => {
+  form.reset();
+  lastParsed = '';
+  turn = 0;
+  output.replaceChildren();
+  byId('empty').hidden = false;
+  byId('review').hidden = true;
+  byId('custom-control').hidden = true;
+  byId('generate').textContent = '生成文案';
+  say('已清空本次內容。');
+  input.focus();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  clear();
+  try {
+    const selected = byId('style').value;
+    if (input.value !== lastParsed && input.value.trim()) fillFacts(false);
+    const property = Object.fromEntries(fieldIds.map(key => [key, normalize(byId(key).value)]));
+    if (!Object.values(property).some(Boolean) && selected !== '屋主開發型') {
+      byId('facts').open = true;
+      throw new Error('請貼上物件廣告，並確認至少一項已知的物件資訊。');
+    }
+    property.price = numeric(property.price, '售價');
+    property.building = numeric(property.building, '建物坪數');
+    const target = Number(byId('length').value === 'custom' ? byId('custom').value : byId('length').value);
+    if (!Number.isInteger(target) || target < 40 || target > 500) throw new Error('目標篇幅請填 40 至 500 字。');
+    const angleKey = byId('angle').value === 'auto' ? strongestAngle(property) : byId('angle').value;
+    const angle = anglePresets[angleKey];
+    const styles = selected === 'all' ? defaultStyles : selected === 'smart' ?
+      [angleKey === 'parking' ? '話題討論型' : angleKey === 'budget' ? '房產專業型' : '爆款共鳴型'] : [selected];
+    const signature = byId('signature').value.trim();
+    const drafts = styles.map(style => renderDraft(style, compose(style, property, angle, target, signature, turn)));
+    turn++;
+    output.replaceChildren(...drafts);
+    byId('empty').hidden = true;
+    byId('review').hidden = false;
+    byId('generate').textContent = '重新生成';
+    say('已生成 ' + drafts.length + ' 篇文案。');
+    if (matchMedia('(max-width: 750px)').matches) byId('results-title').focus();
+  } catch (error) { say(error.message, true); }
+});
+</script>
 </body>
 </html>
-
