@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="謙仁團隊 THREADS 文案達人的 Windows 工作台入口。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>THREADS 文案達人｜謙仁團隊</title>
+  <style>
+    :root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#1c1c1a;background:#f5f4f0;color-scheme:light dark;--ink:#1c1c1a;--sub:#5d5a54;--paper:#fff;--line:#e5e1d8;--soft:#f8f6f1;--orange:#ff8a00}
+    *{box-sizing:border-box}body{min-width:300px;min-height:100vh;margin:0}main{max-width:1040px;margin:auto;padding:40px clamp(18px,5vw,70px)}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:clamp(28px,6vw,76px);font-weight:750;color:var(--ink)}
+    .logo{display:grid;place-items:center;color:#fff;background:#161613;border-radius:12px;width:39px;height:39px;font-size:24px}
+    .brand small{display:block;color:var(--sub);font-size:10px;letter-spacing:.11em;margin-top:4px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,7vw,67px);border-radius:26px;color:#fbf7f0;background:radial-gradient(ellipse at right center,#473019,#191915 67%);border:1px solid #42392e}
+    .hero::after{position:absolute;content:"";z-index:-1;right:-80px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;opacity:.61;background:repeating-radial-gradient(circle,transparent 0 35px,#ff8a003b 36px 37px),conic-gradient(from 5deg,#ff8a0000 0 28deg,#ff8a005e 70deg,#ff8a0000 71deg)}
+    .mode{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #705334;border-radius:999px;font-size:12px;color:#ffc484;background:#35281d}
+    .mode::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+    h1{font-size:clamp(32px,6vw,64px);letter-spacing:-.045em;line-height:1.13;margin:19px 0 11px}h1 span{color:var(--orange)}
+    p{line-height:1.7;margin:0}.hero p{color:#ddd2c4;max-width:43ch}.cta{display:inline-flex;min-height:45px;align-items:center;background:var(--orange);color:#211406;font-weight:800;border-radius:10px;padding:10px 17px;margin-top:24px;text-decoration:none}.cta:hover{background:#ffab4b}
+    .guides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.card,details{min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:17px 19px;color:var(--ink)}
+    h2{font-size:16px;margin:0 0 5px}.card p,details p,footer{font-size:13px;color:var(--sub)}details{margin-top:12px}summary{cursor:pointer;font-weight:750}details p{margin-top:8px}
+    code{overflow-wrap:anywhere;color:var(--ink);background:var(--soft);border-radius:5px;padding:2px 4px}
+    a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+    footer{margin:25px 0;color:var(--sub);font-size:10px;letter-spacing:.11em}
+    @media (prefers-color-scheme:dark){:root{background:#171714;--ink:#f5f0e9;--sub:#bab3a8;--paper:#22211d;--line:#3c372e;--soft:#2b2923}}
+    @media(max-width:540px){main{padding-top:24px}.guides{grid-template-columns:1fr}.hero::after{right:-190px;opacity:.48}}
+  </style>
+</head>
+<body>
+<main>
+  <header><span class="logo" aria-hidden="true">◎</span><div class="brand">謙仁團隊<small>CHIENREN TEAM</small></div></header>
+  <section class="hero" aria-labelledby="title">
+    <span class="mode">Windows 電腦版入口</span>
+    <h1 id="title">THREADS 文案達人<span>.</span></h1>
+    <p>請在安裝工作台的 Windows 電腦開啟，使用原有的管理員密碼登入。</p>
+    <a class="cta" href="http://127.0.0.1:4179/" target="_blank" rel="noopener noreferrer">開啟本機工作台 ↗</a>
+  </section>
+  <div class="guides">
+    <section class="card"><h2>原有登入</h2><p>請在工作台的本機登入頁輸入密碼。</p></section>
+    <section class="card"><h2>資料儲存</h2><p>物件、草稿與日報由原本的 Windows 工作台寫入 SQLite，並由背景 Worker 排程備份。</p></section>
+  </div>
+  <details><summary>工作台連不上時</summary><p>在安裝工作台的電腦，從專案目錄執行 <code>.\scripts\Start-Threads.ps1</code> 後重開工作台。首次取得管理員密碼可執行 <code>.\scripts\Show-Password.ps1</code>。</p></details>
+  <footer>AI REAL ESTATE VIRAL COPYWRITER</footer>
+</main>
+</body>
+</html>
+
